@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>לוח שמחות</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="לוח שמחות: חתונות לפי לוח עברי, בתצוגת כרטיסיות, טבלה ולוח שנה.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f2;--sf:#fff;--ink:#16252b;--mut:#5b696e;--pri:#0e5c63;--acc:#c9892f;--ln:#dce3de;--bad:#b3261e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0e191c;--sf:#152428;--ink:#e8efef;--mut:#9ab0b3;--pri:#4fb3ba;--acc:#e3a850;--ln:#24373b;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Heebo,Arial,sans-serif;text-align:right;padding-bottom:env(safe-area-inset-bottom)}
+header{background:#0e5c63;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 18px}
+.w{max-width:1100px;margin:0 auto}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:900 2.3rem/1 "Frank Ruhl Libre",serif;margin:0}
+header p{margin:4px 0 0;opacity:.85}
+button,input{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#1c1405;border:0;border-radius:6px;padding:10px 18px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6}.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{padding:14px 12px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.nav{display:flex;align-items:center;gap:6px}
+.nav h2{font:700 1.5rem "Frank Ruhl Libre",serif;margin:0 8px;min-width:150px;text-align:center}
+.nav button{background:var(--sf);border:1px solid var(--ln);border-radius:6px;width:38px;height:38px;font-size:1.2rem;cursor:pointer}
+.seg{display:flex;border:1px solid var(--ln);border-radius:6px;overflow:hidden;background:var(--sf)}
+.seg button{background:none;border:0;padding:8px 14px;cursor:pointer}
+.seg .on{background:var(--pri);color:#fff}
+@media (prefers-color-scheme:dark){.seg .on{color:#06191b}}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--ln)}
+.bd{text-align:center;line-height:1.1}
+.bd b{display:block;font:900 2rem/1.1 "Frank Ruhl Libre",serif;color:var(--pri)}
+.bd span{display:block;font-size:.8rem;color:var(--mut)}
+.cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.c{display:grid;grid-template-columns:auto 1fr;gap:10px;background:var(--sf);border:1px solid var(--ln);border-right:4px solid var(--acc);border-radius:4px 10px 10px 4px;padding:9px 11px;font-size:.88rem}
+.c p{margin:1px 0;color:var(--mut)}.c b{font-size:1rem}
+.c a,td a{color:var(--pri);font-weight:700;text-decoration:none}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--pri);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 1.2rem "Frank Ruhl Libre",serif;flex:none}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap;vertical-align:middle}
+th{color:var(--mut);font-weight:500;background:var(--bg)}
+td .av{width:30px;height:30px;font-size:.9rem;margin-left:8px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal .h{text-align:center;color:var(--mut);font-size:.8rem}
+.cal button{background:var(--sf);border:1px solid var(--ln);border-radius:6px;min-height:56px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.cal .sel{outline:2px solid var(--acc)}.cal .today{border-color:var(--pri);border-width:2px}
+.cal small{color:var(--mut);font-size:.65rem}
+.dots{display:flex;gap:2px;justify-content:center;min-height:8px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.msg{text-align:center;color:var(--mut);padding:36px 10px}
+dialog{border:1px solid var(--ln);border-radius:12px;background:var(--sf);color:var(--ink);width:min(580px,94vw);max-height:92vh;padding:16px;text-align:right}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mut);gap:2px}
+.f input{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:8px;font-size:1rem}
+.f input.bad{border-color:var(--bad)}
+.f .full,.sub{grid-column:1/-1}.sub{font-weight:700;color:var(--pri);margin-top:6px}
+.err{color:var(--bad);font-size:.78rem;min-height:1em}
+.hp{position:absolute;left:-9999px}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:10px 18px;border-radius:8px;display:none}
+@media (max-width:560px){.f{grid-template-columns:1fr}.row{grid-template-columns:58px 1fr;gap:8px}.bd b{font-size:1.5rem}.cs{grid-template-columns:1fr}h1{font-size:1.9rem}.nav h2{min-width:110px;font-size:1.25rem}.seg button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div class="w"><div><h1>לוח שמחות</h1><p id="sub"></p></div><button class="btn" id="add">הוספת שמחה</button></div></header>
+<main class="w" id="app"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="common.js"></script>
+<script>
+const S={items:[],view:'cards',cur:monthStart(new Date()),sel:null,st:'load'},app=document.getElementById('app'),dlg=document.getElementById('dlg');
+const ln=(...a)=>a.filter(Boolean).map(esc).join(' · ');
+async function load(){try{const r=await fetch('/api/events');if(!r.ok)throw 0;S.items=await r.json();S.st='ok'}catch(e){S.st='err'}render()}
+const monthList=()=>{const k=hmonth(S.cur);return S.items.filter(i=>hmonth(D(i.date))===k).sort((a,b)=>a.date.localeCompare(b.date))};
+const tel=i=>`<a href="tel:${esc(normPhone(i.phone))}">${esc(fmtPhone(i.phone))}</a>`;
+const bride=i=>i.bride?ln(i.bride+(i.seminary?' ('+i.seminary+')':'')+(i.bf?' בת '+i.bf:''),i.bcity):'';
+const card=i=>`<article class="c">${av(i)}<div><b>${esc(i.groom)}</b>${i.gf?' בן '+esc(i.gf):''}<p>${ln(i.yeshiva,i.city)}</p>${i.bride?`<p>כלה: ${bride(i)}</p>`:''}<p>${ln(i.hall,i.band)}</p>${tel(i)}</div></article>`;
+function badge(s){const d=D(s);return `<div class="bd"><b>${gem(hday(d))}</b><span>יום ${DAYS[d.getDay()]}</span><span>${d.getDate()}/${d.getMonth()+1}</span></div>`}
+function groups(list){const g={};list.forEach(i=>(g[i.date]=g[i.date]||[]).push(i));return Object.entries(g)}
+const cards=l=>groups(l).map(([d,a])=>`<div class="row">${badge(d)}<div class="cs">${a.map(card).join('')}</div></div>`).join('');
+function table(l){return `<div class="tw"><table><thead><tr><th>תאריך</th><th>חתן</th><th>אבי החתן</th><th>מקום לימוד</th><th>מגורים</th><th>כלה</th><th>אולם</th><th>תזמורת</th><th>טלפון</th></tr></thead><tbody>${l.map(i=>{const d=D(i.date);return `<tr><td>${esc(hfull(d))} · ${DAYS[d.getDay()]}</td><td>${av(i)}<b>${esc(i.groom)}</b></td><td>${esc(i.gf)}</td><td>${esc(i.yeshiva)}</td><td>${esc(i.city)}</td><td>${bride(i)||'—'}</td><td>${esc(i.hall)}</td><td>${esc(i.band)||'—'}</td><td>${tel(i)}</td></tr>`}).join('')}</tbody></table></div>`}
+function calendar(l){const n={};l.forEach(i=>n[i.date]=(n[i.date]||0)+1);const t=iso(new Date());
+let h='<div class="cal">'+DAYS.map(d=>`<div class="h">${d.slice(0,3)}</div>`).join('');
+for(let k=0;k<S.cur.getDay();k++)h+='<span></span>';let d=S.cur;
+do{const s=iso(d);h+=`<button data-d="${s}" class="${S.sel===s?'sel':''} ${s===t?'today':''}"><span>${gem(hday(d))}</span><span class="dots">${'<i></i>'.repeat(Math.min(n[s]||0,6))}</span><small>${d.getDate()}/${d.getMonth()+1}</small></button>`;d=add(d,1)}while(hday(d)!==1);
+const sub=l.filter(i=>i.date===S.sel);
+return h+'</div>'+(S.sel?(sub.length?`<div class="row">${badge(S.sel)}<div class="cs">${sub.map(card).join('')}</div></div>`:'<p class="msg">אין שמחות ביום זה</p>'):'<p class="msg">בחרו יום כדי לראות את השמחות</p>')}
+function render(){document.getElementById('sub').textContent='חודש '+hmonth(S.cur);
+if(S.st==='load'){app.innerHTML='<p class="msg">טוען…</p>';return}
+if(S.st==='err'){app.innerHTML='<p class="msg">לא הצלחנו לטעון את הלוח. בדקו את החיבור ורעננו את הדף.</p>';return}
+const l=monthList(),v=S.view;
+app.innerHTML=`<div class="bar"><div class="nav"><button id="pv" aria-label="חודש קודם">›</button><h2>${esc(hmonth(S.cur))}</h2><button id="nx" aria-label="חודש הבא">‹</button><button class="btn sec" id="td">היום</button></div><div class="seg">${[['cards','כרטיסיות'],['table','טבלה'],['cal','לוח שנה']].map(([k,t])=>`<button data-v="${k}" class="${v===k?'on':''}">${t}</button>`).join('')}</div></div>${v==='cal'?calendar(l):l.length?(v==='table'?table(l):cards(l)):'<p class="msg">אין שמחות בחודש זה. אפשר להוסיף שמחה בכפתור למעלה.</p>'}`;
+pv.onclick=()=>{S.cur=prevMonth(S.cur);S.sel=null;render()};nx.onclick=()=>{S.cur=nextMonth(S.cur);S.sel=null;render()};td.onclick=()=>{S.cur=monthStart(new Date());S.sel=null;render()};
+app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.view=b.dataset.v;render()});
+app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.d;render()})}
+function shrink(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const c=document.createElement('canvas'),q=Math.min(im.width,im.height);c.width=c.height=120;c.getContext('2d').drawImage(im,(im.width-q)/2,(im.height-q)/2,q,q,0,0,120,120);ok(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(f)})}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3500)}
+function openForm(){const F=(k,l,req,type,ph)=>`<label>${l}${req?' *':''}<input name="${k}" ${type?`type="${type}"`:''} ${req?'required':''} placeholder="${ph||''}" autocomplete="off"><span class="err" data-e="${k}"></span></label>`;
+dlg.innerHTML=`<form id="fm" novalidate><h2 style="margin:0 0 8px;font-family:'Frank Ruhl Libre',serif">הוספת שמחה</h2><div class="f">
+<div class="sub">פרטי החתן</div>${F('groom','שם החתן',1)}${F('gf','שם אבי החתן',0,'','הרב יוסף כהן')}${F('yeshiva','מקום לימוד')}${F('city','מקום מגורים')}
+<div class="sub">פרטי הכלה (רשות)</div>${F('bride','שם הכלה')}${F('seminary','סמינר')}${F('bf','שם אבי הכלה')}${F('bcity','מקום מגורים')}
+<div class="sub">פרטי האירוע</div>${F('date','תאריך לועזי',1,'date')}<label>תאריך עברי<span id="hp" style="padding:9px 0;color:var(--pri);font-weight:700">יוצג אחרי בחירת תאריך</span></label>${F('hall','אולם',1)}${F('band','תזמורת')}${F('eng','תאריך האירוסין')}${F('phone','פלאפון החתן',1,'tel','050-1234567')}${F('email','מייל החתן',0,'email')}
+<label class="full">תמונת החתן (רשות)<input type="file" name="photo" accept="image/*"><span class="err" data-e="photo"></span></label>
+<div class="sub">פרטי המוסיף (לא יוצגו בלוח)</div>${F('by','השם שלך',1)}${F('byPhone','הטלפון שלך',1,'tel')}
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+<p class="err" id="ge"></p><div style="display:flex;gap:8px"><button class="btn" id="sv">שמירה</button><button class="btn sec" type="button" id="cx">ביטול</button></div></form>`;
+const fm=document.getElementById('fm');
+fm.elements.date.onchange=e=>hp.textContent=e.target.value?hfull(D(e.target.value)):'';
+cx.onclick=()=>dlg.close();
+fm.onsubmit=async e=>{e.preventDefault();const v={};let bad=false;ge.textContent='';
+const show=(k,m)=>{const s=fm.querySelector(`[data-e="${k}"]`),el=fm.elements[k];if(s)s.textContent=m||'';if(el)el.classList.toggle('bad',!!m);if(m)bad=true};
+for(const el of fm.elements){if(!el.name||el.type==='file')continue;v[el.name]=el.value.trim();let m='';
+if(el.required&&!v[el.name])m='שדה חובה';else if((el.name==='phone'||el.name==='byPhone')&&v[el.name]&&!validPhone(v[el.name]))m='מספר טלפון ישראלי לא תקין';else if(el.name==='email'&&v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))m='כתובת מייל לא תקינה';show(el.name,m)}
+if(bad)return;sv.disabled=true;
+try{const f=fm.elements.photo.files[0];if(f)v.photo=await shrink(f)}catch(x){show('photo','לא ניתן לקרוא את התמונה');sv.disabled=false;return}
+try{const r=await fetch('/api/events',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(v)}),j=await r.json().catch(()=>({}));
+if(!r.ok){if(j.errors)Object.entries(j.errors).forEach(([k,m])=>show(k,m));else ge.textContent=j.error||'השמירה נכשלה, נסו שוב';sv.disabled=false;return}
+dlg.close();S.cur=monthStart(D(v.date));S.sel=null;toast('השמחה נוספה. מזל טוב!');await load()}
+catch(x){ge.textContent='אין חיבור לשרת. נסו שוב.';sv.disabled=false}};
+dlg.showModal()}
+document.getElementById('add').onclick=openForm;render();load();
+</script>
+</body>
+</html>

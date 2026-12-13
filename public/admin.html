@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><title>ניהול לוח שמחות</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6f2;--sf:#fff;--ink:#16252b;--mut:#5b696e;--pri:#0e5c63;--ln:#dce3de;--bad:#b3261e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0e191c;--sf:#152428;--ink:#e8efef;--mut:#9ab0b3;--pri:#4fb3ba;--ln:#24373b;--bad:#ff8a80}}
+body{margin:0;padding:16px;font:16px/1.4 Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink);text-align:right}
+main{max-width:1000px;margin:0 auto}
+input,button{font:inherit;padding:8px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--ink)}
+button{cursor:pointer}.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{padding:8px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}th{color:var(--mut)}
+.err{color:var(--bad)}
+</style></head>
+<body><main id="a"></main>
+<script src="common.js"></script>
+<script>
+const a=document.getElementById('a');let code=sessionStorage.getItem('c')||'';
+function login(m){a.innerHTML=`<h1>ניהול לוח שמחות</h1><p><input id="cd" type="password" placeholder="קוד מנהל" autocomplete="current-password"> <button class="pri" id="go">כניסה</button></p><p class="err">${esc(m||'')}</p>`;
+go.onclick=()=>{code=cd.value;sessionStorage.setItem('c',code);load()}}
+async function load(){const r=await fetch('/api/admin',{headers:{'x-admin-code':code}});
+if(!r.ok){sessionStorage.removeItem('c');return login(r.status===401?'קוד שגוי':'שגיאה בטעינה')}
+const l=(await r.json()).sort((x,y)=>x.date.localeCompare(y.date));
+a.innerHTML=`<h1>ניהול (${l.length} שמחות)</h1><p><a href="/">חזרה ללוח</a></p><div class="tw"><table><thead><tr><th>תאריך</th><th>חתן</th><th>אולם</th><th>טלפון</th><th>המוסיף</th><th></th></tr></thead><tbody>${l.map(i=>`<tr><td>${esc(hfull(D(i.date)))}</td><td>${esc(i.groom)}</td><td>${esc(i.hall)}</td><td>${esc(fmtPhone(i.phone))}</td><td>${esc(i.by)} · ${esc(fmtPhone(i.byPhone))}</td><td><button data-x="${esc(i.id)}">מחיקה</button></td></tr>`).join('')}</tbody></table></div>`;
+a.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='לאישור לחצו שוב';return}
+await fetch('/api/events/'+b.dataset.x,{method:'DELETE',headers:{'x-admin-code':code}});load()})}
+code?load():login();
+</script></body></html>
